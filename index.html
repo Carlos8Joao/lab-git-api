@@ -1,0 +1,81 @@
+"<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piadas Chuck Norris</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    #joke {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    button {
+      background: #ff9800;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #e68900;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      #joke {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Piadas Chuck Norris</h1>
+  <div id="joke">Carrega no botão para ver uma piada!</div>
+  <button onclick="getJoke()">Nova Piada</button>
+
+  <script>
+    async function getJoke() {
+      try {
+        const response = await fetch("https://api.chucknorris.io/jokes/random");
+        const data = await response.json();
+        document.getElementById("joke").textContent = data.value;
+      } catch (error) {
+        document.getElementById("joke").textContent = "Erro ao carregar piada.";
+      }
+    }
+  </script>
+</body>
+</html>
+" 
